@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio de Trinchera — Proyecto Estudiantil | Universidad Politécnica de Atlautla</title>
+<meta name="description" content="Proyecto estudiantil: radio de trinchera (foxhole radio). Historia, funcionamiento, leyes, metodología, circuito y registro de pruebas de recepción.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="uni">Universidad Politécnica de Atlautla</p>
+    <h1>Radio de Trinchera</h1>
+    <p class="sub">Foxhole Radio — receptor de cristal sin pilas ni baterías</p>
+    <p class="meta">Proyecto estudiantil · Grupo 111 · Atlautla de Victoria, Edo. Mex., 30 de noviembre de 2026</p>
+  </div>
+</header>
+<nav class="menu"><div class="wrap">
+<input type="search" id="buscar" placeholder="Buscar en el documento…" aria-label="Buscar en el documento">
+<div class="links">
+<a href="#contenido">Contenido</a>
+<a href="#qué-es-la-radio-de-trinchera">¿Qué es la radio de trinchera?</a>
+<a href="#quién-la-inventó">¿Quién la inventó?</a>
+<a href="#descubrimiento-e-historia">Descubrimiento e historia</a>
+<a href="#principio-físico-cómo-funciona">Principio físico: ¿cómo funciona?</a>
+<a href="#leyes-que-se-aplican-en-la-radio-de-trinchera">Leyes que se aplican en la radio de trinchera</a>
+<a href="#cuándo-y-para-qué-se-aplica">¿Cuándo y para qué se aplica?</a>
+<a href="#ventajas-y-desventajas">Ventajas y desventajas</a>
+<a href="#datos-y-legado">Datos y legado</a>
+<a href="#proyecto-estudiantil-metodología">Proyecto estudiantil (Metodología)</a>
+<a href="#diagrama-del-circuito-del-proyecto">Diagrama del circuito del proyecto</a>
+<a href="#observaciones">Observaciones</a>
+<a href="#conclusiones">Conclusiones</a>
+<a href="#referencias">Referencias</a>
+</div></div></nav>
+<main class="wrap">
+<section class="portada">
+  <h2>Portada</h2>
+  <p><strong>Universidad Politécnica de Atlautla</strong></p>
+  <p>Alumnas:</p>
+  <ul>
+<li>Del Rosario Valencia Fernanada</li><li>Maretzy Saday Castro Valencia</li><li>Reyes Daiz Alexa Hiromi</li>
+  </ul>
+  <p>Grupo: 111</p>
+  <p>Profesor: García Lara Javier</p>
+  <p>Proyecto: Radio de Trinchera</p>
+  <p>Atlautla de Victoria, Edo. Mex., 30 de noviembre de 2026</p>
+</section>
+
+<section id="calculadora">
+  <h2>Calculadora de resonancia</h2>
+  <p>La frecuencia de resonancia del circuito es <strong>f = 1 / (2 · π · √(L · C))</strong>. Escribe la inductancia de tu bobina y la capacitancia de tu circuito y la calculadora te dice a qué frecuencia sintoniza, y si cae en la banda de AM (530 a 1700 kHz).</p>
+  <form id="calc-resonancia">
+    <label>Inductancia (L)
+      <input type="number" id="inductancia" value="200" min="0.01" step="any" required>
+      <select id="unidad-l"><option value="uH">µH</option><option value="mH">mH</option></select>
+    </label>
+    <label>Capacitancia (C)
+      <input type="number" id="capacitancia" value="300" min="0.01" step="any" required>
+      <select id="unidad-c"><option value="pF">pF</option><option value="nF">nF</option></select>
+    </label>
+    <button type="submit">Calcular frecuencia</button>
+  </form>
+  <p id="resultado-resonancia" class="resultado">Ejemplo: L = 200 µH y C = 300 pF → f ≈ 649 kHz, en banda de AM.</p>
+</section>
+
+<section id="pruebas">
+  <h2>Registro de pruebas de recepción</h2>
+  <p>Anota cada prueba: longitud de la antena, vueltas de la bobina, estación escuchada y si se oyó. Si el servidor está corriendo, las pruebas se guardan en la base de datos; si no, se guardan en este navegador.</p>
+  <form id="form-prueba">
+    <label>Antena (m) <input type="number" id="antena" min="1" step="any" required></label>
+    <label>Vueltas de la bobina <input type="number" id="vueltas" min="1" step="1" required></label>
+    <label>Estación <input type="text" id="estacion" placeholder="Ej. Radio de Roma"></label>
+    <label>Frecuencia (kHz) <input type="number" id="frecuencia" min="1" step="any"></label>
+    <label>¿Se escuchó?
+      <select id="escucho"><option value="1">Sí</option><option value="0">No</option></select>
+    </label>
+    <label>Intensidad (1-5) <input type="number" id="intensidad" min="1" max="5" value="3"></label>
+    <button type="submit">Guardar prueba</button>
+  </form>
+  <ul id="lista-pruebas"></ul>
+</section>
+
+<section id="contenido">
+<h2>Contenido</h2>
+<p>¿Qué es la radio de trinchera? · ¿Quién la inventó? · Descubrimiento e historia · Principio físico: ¿cómo funciona? · Leyes que se aplican en la radio de trinchera · ¿Cuándo y para qué se aplica? · Ventajas y desventajas · Datos y legado · Proyecto estudiantil (Metodología) · Diagrama del circuito del proyecto · Observaciones · Conclusiones · Referencias</p>
+</section>
+<section id="qué-es-la-radio-de-trinchera">
+<h2>¿Qué es la radio de trinchera?</h2>
+<p>La radio de trinchera, en inglés foxhole radio, es un receptor de radio improvisado que los soldados construyeron durante la Segunda Guerra Mundial para escuchar las estaciones de radio locales. Es una radio de cristal muy sencilla: no tiene pilas, no tiene baterías, no tiene válvulas ni transistores y no necesita enchufarse. Toda la energía que necesita para que se oiga el sonido la toma de la propia onda de radio que llega a la antena.</p>
+<p>Su detector no es un cristal de galena como en las radios de cristal clásicas, sino una cuchilla de afeitar oxidada: la capa de óxido sobre el acero y la punta de la mina de un lápiz, apoyada sobre la cuchilla con un seguro, forman un diodo semiconductor muy rudimentario que solo deja pasar la corriente en un sentido. Por eso también se le llama radio de cuchilla.</p>
+<p>Es, en esencia, una radio de galena construida con lo que se tenía a la mano: alambre, una cuchilla, un lápiz, un seguro y unos auriculares. Con eso bastaba para oír música y noticias en medio de la guerra.</p>
+</section>
+<section id="quién-la-inventó">
+<h2>¿Quién la inventó?</h2>
+<h3>No tiene un solo inventor</h3>
+<p>La primera radio de trinchera no tiene un inventor conocido con nombre y fecha. Casi con seguridad la inventó un soldado en la cabeza de playa de Anzio, en Italia, durante el estancamiento de febrero a mayo de 1944, y de ahí se extendió por los frentes de Europa y del Pacífico.</p>
+<ul>
+<li>Soldado Eldon Phelps: uno de los primeros artículos de prensa sobre la radio de trinchera se publicó en el New York Times el 29 de abril de 1944. Esa radio la había construido el soldado Eldon Phelps, de Enid, Oklahoma, quien después afirmó haber inventado el diseño. Era muy rudimentaria: una cuchilla de afeitar clavada en un trozo de madera hacía de detector, y el extremo del cable de la antena hacía de bigote de gato.</li>
+<li>Teniente coronel R. G. Wells: en 1942, siendo prisionero de guerra en Japón, construyó una radio de trinchera para enterarse de las noticias de la situación internacional.</li>
+<li>Hugo Gernsback: en septiembre de 1944 publicó en la revista Radio-Craft el artículo «Foxhole Emergency Radios», con los circuitos de la radio de trinchera. Gernsback no la inventó, pero fue quien dio a conocer el diseño y lo puso por escrito para que otros soldados pudieran armarlo.</li>
+</ul>
+<h3>Los inventores del detector de cristal, antes de la guerra</h3>
+<p>La radio de trinchera no se entiende sin la radio de cristal que la precedió. La corriente a través del contacto entre un cristal y un metal fue descubierta en 1874 por Karl Ferdinand Braun. Jagadish Chandra Bose usó cristales como detectores de ondas de radio en 1894 y patentó un detector de cristal en 1901. Greenleaf Whittier Pickard descubrió la rectificación de los cristales en 1902, probó cientos de sustancias cristalinas y convirtió el detector en un componente práctico de radio. La radio de cristal fue el primer tipo de receptor usado por el público y el más usado hasta la década de 1920.</p>
+</section>
+<section id="descubrimiento-e-historia">
+<h2>Descubrimiento e historia</h2>
+<h3>1887-1906: las ondas y el detector</h3>
+<p>En 1887-1888 Heinrich Hertz demostró la existencia de las ondas electromagnéticas. A partir de ahí, Marconi y otros convirtieron las ondas en telegrafía sin hilos. El problema era detectar la señal: el cohesor y después el detector de cristal resolvieron esa parte. Pickard patentó su detector de cristal en 1906 y la radio de galena, con su cristal de sulfuro de plomo y su fino alambre llamado bigote de gato, se volvió el receptor más común del mundo.</p>
+<h3>1914-1918: la Primera Guerra Mundial</h3>
+<p>Durante la Primera Guerra Mundial la radio se desarrolló con rapidez y se usó sobre todo para la comunicación militar: escuchar las transmisiones del adversario, localizar su posición por radiogoniometría y coordinar artillería y aviación. En esa guerra la radio todavía era de válvulas y de equipos grandes; la radio de cristal, en cambio, ya era el receptor barato y sencillo que cualquiera podía armar.</p>
+<h3>1920-1940: la radio de cristal llega al público</h3>
+<p>Después de la guerra, la radiodifusión sonora nació en 1918 y la radio de cristal se convirtió en el receptor casero más usado hasta la década de 1920, cuando los receptores de válvulas la dejaron obsoleta. Sin embargo, nunca desapareció: siguió usándose como proyecto educativo y entre los radioaficionados, por su diseño simple.</p>
+<h3>1942-1944: Anzio y la radio de trinchera</h3>
+<p>En la Segunda Guerra Mundial, los soldados en el frente no tenían radios comerciales ni pilas, y las radios con transmisor estaban prohibidas en el frente porque su señal podía revelar la posición. En Anzio, Italia, entre febrero y mayo de 1944, los soldados llevaban meses metidos en agujeros en el suelo sin noticias ni música. Con una cuchilla de afeitar oxidada, la mina de un lápiz, alambre y unos auriculares armaron un receptor que no necesitaba ninguna fuente de energía: de día captaban estaciones de Roma y de noche programas de Berlín. El diseño se extendió por Europa y el Pacífico.</p>
+<h3>De 1944 hasta hoy</h3>
+<p>Después de la guerra la radio de trinchera quedó como símbolo del ingenio en tiempos difíciles y como proyecto clásico de electrónica: la misma idea de la radio de galena, construida con materiales improvisados. Hoy se sigue armando en escuelas y museos de ciencia para ver, en pequeño, cómo se recibe una onda de radio sin ninguna batería.</p>
+</section>
+<section id="principio-físico-cómo-funciona">
+<h2>Principio físico: ¿cómo funciona?</h2>
+<h3>Inducción electromagnética y resonancia</h3>
+<p>Todo se basa en dos fenómenos:</p>
+<ul>
+<li>Ley de Faraday: un campo magnético que cambia con el tiempo induce un voltaje en una bobina. La onda de radio que llega a la antena induce en ella una corriente muy pequeña que cambia miles de veces por segundo.</li>
+<li>Resonancia: un circuito con bobina (L) y condensador (C) tiene una frecuencia natural, f = 1 / (2 · π · √(L · C)). Cuando la bobina y el condensador, o la propia bobina con su capacidad, resuenan a la frecuencia de la emisora, la señal de esa emisora se refuerza y las demás se atenúan. En la radio de trinchera más sencilla no hay condensador variable: se sintoniza moviendo el punto de contacto sobre la bobina o cambiando el número de vueltas que se usan.</li>
+<li>Modulación en amplitud (AM): la emisora transmite una onda portadora de alta frecuencia, entre 530 y 1700 kHz en onda media, cuya amplitud cambia siguiendo la voz o la música. El receptor tiene que quitar la portadora y quedarse solo con esos cambios de amplitud, que son el audio.</li>
+</ul>
+<p>La radio recibe toda su energía de la propia onda de radio, por eso no necesita pilas. Eso también explica que el sonido sea muy bajo: la energía disponible es de microvatios o incluso nanovatios, y el alcance práctico es de unas decenas de kilómetros, unos 40 km en una radio de cristal.</p>
+<h3>Las partes de una radio de trinchera</h3>
+<ul>
+<li>Antena: un cable largo de cobre, de 15 a 30 metros en la versión escolar, colgado lo más alto posible. Capta la onda de radio y en ella se induce la corriente de la señal.</li>
+<li>Bobina: alambre de cobre esmaltado enrollado en una sola capa sobre un tubo de cartón o de plástico. Junto con la antena forma el circuito sintonizador. En la versión de la imagen tiene unas 120 vueltas; en la radio de galena clásica se usan unas 160 vueltas sobre un tubo de unos 8 cm de diámetro y 10 cm de alto.</li>
+<li>Detector de cuchilla: una cuchilla de afeitar oxidada, azulada o quemada, fija a una base de madera. La capa de óxido sobre el acero actúa como el cristal semiconductor.</li>
+<li>Bigote de gato: la mina de un lápiz (grafito), sujeta con un seguro, que se apoya con poca presión sobre la cuchilla. El punto de contacto entre el grafito y el óxido forma un diodo que solo deja pasar la corriente en un sentido.</li>
+<li>Auriculares de alta impedancia: unos 2000 Ω. Son capaces de convertir en sonido impulsos de muy bajo voltaje, por eso no sirven unos auriculares comunes de baja impedancia.</li>
+<li>Tierra: una varilla metálica clavada en la tierra húmeda, o una tubería metálica. Cierra el circuito y es la referencia de la antena. Sin una buena tierra, la radio apenas se oye.</li>
+</ul>
+<h3>Funcionamiento paso a paso</h3>
+<p>1) La onda de radio de la emisora llega a la antena y en ella se induce una corriente alterna de alta frecuencia. 2) La bobina sintoniza: refuerza la frecuencia de la emisora que se quiere oír y atenúa las demás. 3) El detector de cuchilla rectifica la señal: deja pasar la corriente solo en un sentido, como un diodo, y así quita la portadora de alta frecuencia y deja solo la envolvente, que es el audio. 4) Esa corriente de audio, muy pequeña, pasa por los auriculares de alta impedancia y mueve su diafragma: se oye la voz o la música. 5) Si no se oye nada, hay que mover la mina del lápiz sobre la cuchilla hasta encontrar un punto vivo, porque solo ciertos puntos de la cuchilla actúan como diodo.</p>
+</section>
+<section id="leyes-que-se-aplican-en-la-radio-de-trinchera">
+<h2>Leyes que se aplican en la radio de trinchera</h2>
+<p>La radio no funciona por una sola ley, sino por varias leyes de la electricidad y el magnetismo trabajando juntas. Son las mismas leyes que ya viste en tus ejercicios de electricidad, aplicadas ahora a un aparato real.</p>
+<h3>Ley de Ohm (Georg Simon Ohm, 1827)</h3>
+<p>Enunciado: el voltaje en una resistencia es igual a la corriente por la resistencia. Fórmula: V = I · R. También: I = V / R y la potencia es P = V · I = I² · R.</p>
+<p>Dónde se aplica en la radio: en la resistencia de los auriculares y en la del propio detector. Los auriculares son de unos 2000 Ω: con una señal de apenas milivoltios, la corriente que pasa por ellos es de microamperios, I = V / R, y por eso el sonido es tan bajo. Si los auriculares fueran de baja impedancia, con esa misma señal tan pequeña no se oiría nada.</p>
+<h3>Leyes de Kirchhoff (Gustav Kirchhoff, 1845)</h3>
+<p>Ley de corrientes, KCL: en un nodo, la suma de las corrientes que entran es igual a la suma de las que salen. Ley de voltajes, KVL: en una malla cerrada, la suma de los voltajes es cero.</p>
+<p>Dónde se aplica en la radio: el circuito es una sola malla, antena, bobina, detector, auriculares y tierra. La corriente que entra por la antena tiene que salir por la tierra, y el voltaje inducido en la antena se reparte entre la bobina, el detector y los auriculares. Si un cable está suelto o la tierra está mal, la malla queda abierta y no se oye nada, como pasaba con las soldaduras frías de la bobina de Tesla.</p>
+<h3>Ley de Faraday (Michael Faraday, 1831)</h3>
+<p>Enunciado: un campo magnético que cambia con el tiempo induce una fuerza electromotriz en una bobina. Fórmula: ε = -N · ΔΦ / Δt, donde N es el número de vueltas y ΔΦ / Δt es qué tan rápido cambia el flujo magnético.</p>
+<p>Dónde se aplica en la radio: es la ley principal de todo el aparato. La onda de radio es un campo electromagnético que cambia cientos de miles de veces por segundo. Al llegar a la antena y a la bobina, ese campo cambiante induce el voltaje de la señal. Como la bobina tiene muchas vueltas, N es grande y el voltaje inducido es mayor. Sin ese cambio, ΔΦ / Δt sería cero y no se induciría nada.</p>
+<h3>Ley de Lenz (Heinrich Lenz, 1834)</h3>
+<p>Enunciado: la corriente inducida siempre se opone al cambio que la produce. Es el signo menos de la ley de Faraday.</p>
+<p>Dónde se aplica en la radio: explica por qué la bobina se opone a los cambios bruscos de la corriente y por qué el circuito sintonizador solo responde bien a su frecuencia de resonancia. La corriente inducida en la bobina crea un campo que se opone al de la onda, y ese equilibrio es lo que permite que la bobina seleccione una emisora y no todas a la vez.</p>
+<h3>Leyes de Maxwell (James Clerk Maxwell, 1865)</h3>
+<p>Son cuatro ecuaciones que unifican la electricidad y el magnetismo y que predicen las ondas electromagnéticas. Son la base teórica de todo lo que hace la radio:</p>
+<ul>
+<li>Ley de Gauss para el campo eléctrico: las cargas eléctricas producen campo eléctrico. Explica cómo la antena capta el campo eléctrico de la onda.</li>
+<li>Ley de Gauss para el magnetismo: no existen monopolos magnéticos, el flujo magnético a través de una superficie cerrada es cero.</li>
+<li>Ley de Faraday-Maxwell: un campo magnético que cambia produce un campo eléctrico. Es la ley de Faraday escrita en forma de Maxwell, y es la que induce el voltaje en la antena y en la bobina.</li>
+<li>Ley de Ampère-Maxwell: una corriente eléctrica, y también un campo eléctrico que cambia, producen un campo magnético. Explica cómo la corriente de la emisora creó la onda que viaja por el aire.</li>
+</ul>
+<p>En palabras sencillas: Maxwell demostró que la luz y las ondas de radio son ondas electromagnéticas, y que un campo eléctrico cambiante crea un campo magnético, y viceversa. La radio de trinchera es una demostración práctica de esas ecuaciones: una onda que viaja por el aire induce un voltaje en un cable, y ese voltaje se convierte en sonido.</p>
+<h3>Ley de Ampère y ley de Biot-Savart</h3>
+<p>Enunciado: una corriente eléctrica produce un campo magnético a su alrededor. La intensidad del campo es proporcional a la corriente y al número de vueltas.</p>
+<p>Dónde se aplica en la radio: la corriente de la antena y de la bobina produce el campo magnético del circuito sintonizador. Si la bobina tiene pocas vueltas o está floja, el campo es débil y la señal que llega al detector es débil.</p>
+<h3>Ley de Coulomb (Charles-Augustin de Coulomb, 1785)</h3>
+<p>Enunciado: la fuerza entre dos cargas es proporcional al producto de las cargas e inversamente proporcional al cuadrado de la distancia entre ellas. Fórmula: F = k · q1 · q2 / r².</p>
+<p>Dónde se aplica en la radio: explica lo que pasa en el punto de contacto del detector. Las cargas se acumulan en la superficie de la cuchilla oxidada y en la punta de la mina de grafito, y el campo eléctrico tan concentrado en ese punto tan pequeño es lo que permite que la corriente pase en un sentido y no en el otro. Por eso hay que buscar el punto vivo: solo en ciertos puntos la capa de óxido tiene el espesor y la composición adecuados.</p>
+<h3>Conservación de la energía y ley de la potencia</h3>
+<p>Enunciado: la energía no se crea ni se destruye, solo se transforma. La potencia es P = V · I.</p>
+<p>Dónde se aplica en la radio: explica por qué la radio funciona sin pilas y por qué suena tan bajo. Toda la energía del sonido sale de la onda de radio que llega a la antena, y esa energía es de microvatios. No hay ninguna otra fuente: si la emisora está lejos o la antena es corta, llega menos energía y se oye menos o no se oye nada.</p>
+<h3>Resumen: qué ley manda en cada parte</h3>
+<ul>
+<li>Voltaje en los auriculares y sonido tan bajo: ley de Ohm.</li>
+<li>Una sola malla, antena, bobina, detector, auriculares y tierra: leyes de Kirchhoff.</li>
+<li>Voltaje inducido en la antena y en la bobina: ley de Faraday, con el signo de la ley de Lenz.</li>
+<li>Campo magnético de la bobina: ley de Ampère y ley de Biot-Savart.</li>
+<li>Punto de contacto de la cuchilla y la mina: ley de Coulomb y leyes de Maxwell.</li>
+<li>Funciona sin pilas y suena bajo: conservación de la energía.</li>
+<li>Sintonizar una emisora: resonancia, f = 1 / (2 · π · √(L · C)).</li>
+</ul>
+</section>
+<section id="cuándo-y-para-qué-se-aplica">
+<h2>¿Cuándo y para qué se aplica?</h2>
+<h3>En la guerra: noticias y entretenimiento</h3>
+<p>La radio de trinchera se usó en la Segunda Guerra Mundial para escuchar las estaciones locales: noticias del frente, música y programas de entretenimiento. Para un soldado que llevaba semanas sin saber nada del mundo, oír una voz por los auriculares era saber que el resto del mundo seguía ahí. Los prisioneros de guerra también la usaron para enterarse de la situación internacional, como hizo el teniente coronel Wells en 1942.</p>
+<h3>Aplicaciones reales, pasadas y actuales</h3>
+<ul>
+<li>Comunicación militar: escuchar las transmisiones del adversario y las propias sin revelar la posición, porque un receptor de cristal no transmite nada y no se puede detectar.</li>
+<li>Prisioneros de guerra: armar un receptor con lo que hubiera a la mano para conseguir noticias del exterior.</li>
+<li>Educación y divulgación: es el experimento clásico para ver la inducción electromagnética, la resonancia, la rectificación y las ondas electromagnéticas. Por eso se usa en escuelas y museos de ciencia.</li>
+<li>Radioafición: los radioaficionados siguen armando radios de cristal y de trinchera como proyecto de iniciación a la electrónica.</li>
+<li>Emergencias: un receptor que no necesita pilas ni red eléctrica puede servir para escuchar emisoras de emergencia cuando no hay energía, siempre que haya una emisora AM potente cerca.</li>
+<li>Origen de la electrónica moderna: el detector de cristal fue el primer diodo semiconductor. Investigar esas uniones de contacto puntual en las décadas de 1930 y 1940 llevó al desarrollo de la electrónica de semiconductores y, después, al transistor y al diodo moderno.</li>
+</ul>
+</section>
+<section id="ventajas-y-desventajas">
+<h2>Ventajas y desventajas</h2>
+<h3>Ventajas</h3>
+<ul>
+<li>No necesita pilas, baterías ni enchufes: funciona solo con la energía de la onda de radio.</li>
+<li>Es extremadamente sencilla y barata: alambre, una cuchilla, un lápiz, un seguro y unos auriculares.</li>
+<li>No transmite nada, por lo que no revela la posición de quien la escucha.</li>
+<li>Es un demostrador perfecto de inducción, resonancia, rectificación y ondas electromagnéticas.</li>
+<li>Se puede armar con materiales improvisados, en el campo o en la escuela.</li>
+</ul>
+<h3>Desventajas y límites</h3>
+<ul>
+<li>El sonido es muy bajo: solo se oye con auriculares y en silencio.</li>
+<li>Solo recibe emisoras AM potentes y cercanas, unas decenas de kilómetros.</li>
+<li>Casi no tiene selectividad: a veces se oyen varias emisoras a la vez.</li>
+<li>El detector es muy inestable: hay que buscar el punto vivo en la cuchilla y se desajusta con cualquier movimiento.</li>
+<li>Necesita una antena larga y una buena tierra; sin ellas, apenas se oye.</li>
+<li>No amplifica nada: lo que llega es lo que se oye, sin más.</li>
+</ul>
+</section>
+<section id="datos-y-legado">
+<h2>Datos y legado</h2>
+<ul>
+<li>La primera radio de trinchera apareció en Anzio, Italia, entre febrero y mayo de 1944.</li>
+<li>El primer artículo de prensa sobre ella se publicó en el New York Times el 29 de abril de 1944.</li>
+<li>La radio de cristal fue el receptor más usado por el público hasta la década de 1920.</li>
+<li>La radio de galena recibe emisoras de onda media, de 530 a 1700 kHz, y también de onda corta, de 2 a 26 MHz.</li>
+<li>El detector de cristal fue el primer diodo semiconductor y el antepasado directo de los diodos de germanio y silicio de hoy.</li>
+<li>La capa de óxido de la cuchilla y el contacto puntual de la mina de grafito forman un diodo Schottky rudimentario.</li>
+<li>En la cultura popular aparece en museos de ciencia, en documentales de la Segunda Guerra Mundial y en proyectos escolares de electrónica de todo el mundo. Su imagen es la del ingenio con lo que se tiene a la mano.</li>
+</ul>
+</section>
+<section id="proyecto-estudiantil-metodología">
+<h2>Proyecto estudiantil (Metodología)</h2>
+<p>Planteamiento: En la vida cotidiana, escuchar la radio depende de aparatos que necesitan pilas, baterías o red eléctrica. En este proyecto se plantea construir una radio de trinchera, sin ninguna fuente de energía, para comprobar si es posible escuchar una emisora de AM solo con la energía de la propia onda de radio, aplicando la inducción electromagnética, la resonancia y la ley de Faraday.</p>
+<p>Propósito del proyecto: Demostrar experimentalmente la inducción electromagnética y la ley de Faraday, mediante la construcción y prueba de una radio de trinchera, para comprobar que una onda de radio induce un voltaje en la antena y en la bobina, que el detector de cuchilla rectifica esa señal y que se escucha el audio en los auriculares sin ninguna pila.</p>
+<p>Objetivo general: Construir una radio de trinchera y comprobar que con una antena larga, una bobina sintonizadora y un detector de cuchilla de afeitar con mina de lápiz se puede escuchar una emisora de AM sin ninguna fuente de energía.</p>
+<p>Objetivos específicos: Construir la bobina con unas 120 vueltas de alambre de cobre esmaltado sobre un tubo de cartón. Armar el detector con una cuchilla de afeitar oxidada y la mina de un lápiz sujeta con un seguro. Instalar una antena larga de 15 a 30 metros y una toma de tierra. Probar distintos puntos de contacto de la mina sobre la cuchilla y distintas tomas de la bobina, y anotar en cuáles se oye más fuerte. Explicar la recepción con la inducción electromagnética, la resonancia y las leyes de Ohm, Kirchhoff, Faraday, Lenz y Maxwell.</p>
+<p>Pregunta de investigación: ¿Cómo influyen la longitud de la antena, el número de vueltas de la bobina y el punto de contacto del detector en la intensidad con la que se escucha una emisora de AM en una radio de trinchera?</p>
+<p>Hipótesis: Si se aumenta la longitud de la antena y se encuentra el punto vivo de la cuchilla, entonces se escucha más fuerte la emisora, porque llega más energía de la onda y el detector rectifica mejor la señal, según la ley de Faraday.</p>
+<p>Variables: independiente: longitud de la antena, toma de la bobina y punto de contacto del detector; dependiente: intensidad del sonido y número de emisoras que se escuchan; controladas: auriculares de alta impedancia (2000 Ω), cuchilla de afeitar oxidada, mina de lápiz y emisora escuchada.</p>
+<p>Tipo de investigación: experimental y cuantitativa: se manipula una variable, la antena o el punto del detector, se mide un resultado, la intensidad del sonido, y se compara con lo que dice la teoría.</p>
+<h3>Materiales</h3>
+<ul>
+<li>Base de madera, de unos 10 por 15 cm.</li>
+<li>Tubo de cartón o de plástico, de unos 5 cm de diámetro y 10 cm de largo, para la bobina.</li>
+<li>Alambre de cobre esmaltado, para enrollar unas 120 vueltas en la bobina.</li>
+<li>Cuchilla de afeitar de doble filo, oxidada o quemada con una flama hasta que se ponga azulada.</li>
+<li>Lápiz y seguro (imperdible), para el bigote de gato.</li>
+<li>Cable de cobre para la antena, de 15 a 30 metros.</li>
+<li>Varilla metálica para la toma de tierra.</li>
+<li>Auriculares de alta impedancia, de unos 2000 Ω.</li>
+<li>Chinchetas o tachuelas, cable fino y cinta aislante.</li>
+</ul>
+<h3>Procedimiento</h3>
+<ul>
+<li>Bobinar: enrollar unas 120 vueltas de alambre de cobre esmaltado en una sola capa sobre el tubo, sin cruces ni huecos, dejando los dos extremos libres. Raspar el esmalte de los extremos hasta que se vea el cobre brillante.</li>
+<li>Fijar la bobina a la base de madera y conectar un extremo a la antena y el otro a la tierra, con tomas intermedias raspadas en la bobina para probar distintas vueltas.</li>
+<li>Armar el detector: fijar la cuchilla oxidada a la base con una chincheta y apoyar la mina del lápiz sobre la cuchilla con el seguro, con poca presión.</li>
+<li>Conectar los auriculares de alta impedancia en serie con el detector, y el otro extremo a tierra.</li>
+<li>Instalar la antena: colgar el cable de 15 a 30 metros lo más alto posible, lejos de cables de luz, y clavar la varilla de tierra en suelo húmedo.</li>
+<li>Primera prueba: ponerse los auriculares en silencio y mover despacio la mina del lápiz sobre la cuchilla hasta encontrar el punto vivo donde se oye la emisora.</li>
+<li>Prueba de ajuste: probar con la antena corta y larga, y con distintas tomas de la bobina, y anotar en cuáles se oye más fuerte y cuántas emisoras se escuchan.</li>
+<li>Armado final: fijar todo a la base, ordenar los cables y poner una etiqueta con el nombre del proyecto.</li>
+</ul>
+</section>
+<section id="diagrama-del-circuito-del-proyecto">
+<h2>Diagrama del circuito del proyecto</h2>
+<figure><img src="diagrama-color.png" alt="Figura 1. Diagrama de la radio de trinchera" loading="lazy"></figure>
+<figcaption>Figura 1. Diagrama de la radio de trinchera: antena, bobina de unas 120 vueltas, detector de cuchilla de afeitar oxidada con mina de lápiz en seguro, auriculares de alta impedancia y tierra. No usa pilas.</figcaption>
+<figure><img src="esquema-bn.png" alt="Figura 2. Diagrama esquemático del circuito" loading="lazy"></figure>
+<figcaption>Figura 2. Diagrama esquemático del circuito: antena, bobina, detector (cuchilla de afeitar), auriculares y tierra.</figcaption>
+</section>
+<section id="observaciones">
+<h2>Observaciones</h2>
+<p>Anota aquí lo que observaste al armar y probar tu radio de trinchera:</p>
+<div class="linea">________________________________________</div>
+<div class="linea">________________________________________</div>
+<div class="linea">________________________________________</div>
+<div class="linea">________________________________________</div>
+<div class="linea">________________________________________</div>
+</section>
+<section id="conclusiones">
+<h2>Conclusiones</h2>
+<p>La radio de trinchera es mucho más que un aparato improvisado de la guerra. Es la prueba de que una onda de radio lleva energía suficiente para que se oiga sin ninguna pila: una antena que capta la onda, una bobina que sintoniza, un detector de cuchilla que rectifica y unos auriculares que convierten esa señal tan pequeña en sonido. Entenderla es entender, en pequeño, cómo funciona toda la radio: inducción, resonancia y ondas electromagnéticas.</p>
+<p>Su legado no es solo histórico. El detector de cristal fue el primer diodo semiconductor, y de esas uniones de contacto puntual nació la electrónica moderna. La radio de trinchera recuerda que, con ingenio y con lo que se tiene a la mano, se puede escuchar el mundo.</p>
+</section>
+<section id="referencias">
+<h2>Referencias</h2>
+<p>Colaboradores de Wikipedia. (s. f.). Foxhole radio. Wikipedia. Recuperado el 29 de noviembre de 2026, de https://en.wikipedia.org/wiki/Foxhole_radio</p>
+<p>Colaboradores de Wikipedia. (s. f.). Radio de galena. Wikipedia. Recuperado el 29 de noviembre de 2026, de https://es.wikipedia.org/wiki/Radio_de_galena</p>
+<p>Gernsback, H. (1944, septiembre). Foxhole Emergency Radios. Radio-Craft, 15(12), 730.</p>
+<p>Colaboradores de Wikipedia. (s. f.). Historia de la electricidad. Wikipedia. Recuperado el 29 de noviembre de 2026, de https://es.wikipedia.org/wiki/Historia_de_la_electricidad</p>
+<p>Ling, S. J., Sanny, J., &amp; Moebs, W. (2021). Física universitaria, volumen 2. OpenStax. https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-2</p>
+<p>Nota: Wikipedia es una obra colectiva sin un solo autor, por eso se cita como Colaboradores de Wikipedia y sin fecha fija, con la fecha de recuperación. Las obras originales de Ohm (1827), Kirchhoff (1845), Faraday (1831), Lenz (1834) y Maxwell (1865) no se consultaron directamente; las fuentes de arriba son las consultadas en 2026 para verificar cada ley.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Radio de Trinchera (Foxhole Radio) — Proyecto estudiantil, Universidad Politécnica de Atlautla, Grupo 111.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

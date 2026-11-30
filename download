@@ -1,0 +1,5 @@
+android/
+node_modules/
+database/radio.db
+__pycache__/
+*.pyc

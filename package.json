@@ -1,0 +1,16 @@
+{
+  "name": "radio-de-trinchera",
+  "version": "1.0.0",
+  "description": "Radio de Trinchera (Foxhole Radio) — proyecto estudiantil, Universidad Politécnica de Atlautla",
+  "scripts": {
+    "start": "python backend/server.py",
+    "db": "python backend/init_db.py",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
